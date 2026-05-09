@@ -1,0 +1,41 @@
+@model SchoolWebAppClient.Models.SchoolClient
+
+@{
+    ViewData["Title"] = "Détails de l'École";
+}
+
+<h1>Détails</h1>
+<h4>École</h4>
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-3">Id</dt>
+    <dd class="col-sm-9">@Model.Id</dd>
+
+    <dt class="col-sm-3">Nom</dt>
+    <dd class="col-sm-9">@Model.Name</dd>
+
+    <dt class="col-sm-3">Sections</dt>
+    <dd class="col-sm-9">@Model.Sections</dd>
+
+    <dt class="col-sm-3">Directeur</dt>
+    <dd class="col-sm-9">@Model.Director</dd>
+
+    <dt class="col-sm-3">Note</dt>
+    <dd class="col-sm-9">@Model.Rating</dd>
+
+    <dt class="col-sm-3">Site Web</dt>
+    <dd class="col-sm-9">
+        @if (!string.IsNullOrEmpty(Model.WebSite))
+        {
+            <a href="@Model.WebSite" target="_blank">@Model.WebSite</a>
+        }
+        else
+        {
+            <span>—</span>
+        }
+    </dd>
+</dl>
+
+<a asp-action="EditSchool" asp-route-id="@Model.Id" class="btn btn-warning">Modifier</a>
+<a asp-action="GetAllSchools" class="btn btn-secondary">Retour à la liste</a>

@@ -1,0 +1,48 @@
+@model IEnumerable<SchoolWebAppClient.Models.SchoolClient>
+
+@{
+    ViewData["Title"] = "Rechercher par nom";
+}
+
+<h1>Rechercher une école par nom</h1>
+
+<form asp-action="GetSchoolByName" method="get" class="mb-4">
+    <div class="input-group">
+        <input type="text" name="name" class="form-control" placeholder="Entrer un nom..." />
+        <button type="submit" class="btn btn-primary">Rechercher</button>
+    </div>
+</form>
+
+@if (Model != null && Model.Any())
+{
+    <table class="table table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Nom</th>
+                <th>Sections</th>
+                <th>Directeur</th>
+                <th>Note</th>
+                <th>Site Web</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var school in Model)
+            {
+                <tr>
+                    <td>@school.Name</td>
+                    <td>@school.Sections</td>
+                    <td>@school.Director</td>
+                    <td>@school.Rating</td>
+                    <td>
+                        @if (!string.IsNullOrEmpty(school.WebSite))
+                        {
+                            <a href="@school.WebSite" target="_blank">@school.WebSite</a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<a asp-action="GetAllSchools" class="btn btn-secondary">Retour à la liste</a>
